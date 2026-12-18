@@ -84,7 +84,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .cap{font-size:14px;color:var(--mute);margin-top:6px}
 .tl{list-style:none;margin:20px 0 0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--line)}
-.tl li{position:relative;padding:0 0 22px 40px}
+.tl li{position:relative;padding:0 0 36px 40px}
 .tl li::before{content:"";position:absolute;left:2px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
 .tl li.next::before{background:var(--orange)}
 .tl time{font-size:14px;font-weight:600;color:var(--green)}
@@ -155,7 +155,7 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
   </div>
 
   <div class="panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
-    <p class="lead">From function structure to print-ready parts in six weeks. Each milestone below comes from the project files, with the numbers that came out of it.</p>
+    <p class="lead">From the first chassis concept in July to print-ready parts in December. Each milestone below comes from the project files.</p>
     <ol class="tl" id="tl"></ol>
   </div>
 
@@ -480,15 +480,19 @@ footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute)}
 <script>
 {
 const steps=[
- ["Nov 4, 2026","Function structure","Black-box model and two function structures for the charging station and phone app: mowing with live monitoring, and return, docking and charging with data sync. 17 station functions mapped."],
+ ["July 2026","KESTREL chassis V1","First concept: four motor drums and spiked wheels."],
+ ["Oct 2026","KESTREL chassis V2","Spider arms on a round two-deck chassis."],
+ ["Oct 20","Concept and block diagram","Subsystem block diagram for the mower, dock and app."],
+ ["Nov 4–5","Function structure","Black-box model and two function structures for the charging station and phone app: mowing with live monitoring, and return, docking and charging with data sync. 17 station functions mapped."],
  ["Nov 12","Printable frame","Split a 3-piece frame that could not fit the resin printer into 6 ramps and a top plate, cutting printed volume by 55% while keeping the floor interlock unchanged."],
- ["Nov 13","Power and charging circuit","Designed a back-to-back P-FET charge path with reverse-battery protection. SPICE simulation showed the old single-FET design could never block charging, so it was replaced."],
- ["Nov 14","Spinning LiDAR cartridge","Two-line rotating LiDAR: a flat distance ring for mapping and a ring aimed at the grass 0.8 m out for edges. 0 of 72 rays blocked by the frame."],
- ["Dec 1–2","One-board schematic, v4 to v9","Merged four subsystems onto one board: ROCK 5C, two ESP32 controllers on CAN, motor and actuator drivers and battery current sensing. 109 parts, checked by script for unconnected nets."],
+ ["Nov 13","Power and charging circuit","Back-to-back P-FET charge path with reverse-battery protection. SPICE showed the old single-FET design could never block charging, so it was replaced."],
+ ["Nov 13–26","Electrical schematics V1.0 and V2.4","First full mower schematic, then a second revision, alongside BOMs, control models and the dock charging simulation."],
+ ["Nov 20","KESTREL chassis V4.1","263-part assembly: floor, battery and PCB platforms, four drive arms, mecanum wheels, cutting mechanism and hood."],
+ ["Dec 2–3","Electrical schematic V3.2, one board","Four subsystems on one board: ROCK 5C, two ESP32 controllers on CAN, motor and actuator drivers and battery current sensing. 387 parts on the V4.1 PCB. Milestone 3."],
  ["Dec 3","Charging-state simulation","Simulated 8 operating states in ngspice, from charging to a 35 A stall surge. Found a marginal 2.3 V sense signal and changed a resistor to fix it."],
- ["Dec 15","Stage 1 FEA and print release","Arm, roller and floor analysed in CalculiX, a 3 mm casing trim to fit the printer, and 68 parts released as print-ready files."],
- ["Dec 15","Slide-in electronics bays","Battery and PCB bays that slide in on the existing rails, with stops before the cutter and lids that hold the battery."],
- ["April 2027","Build and test","Printing, assembly and field testing of the prototype.",1]
+ ["Dec 15","FEA and V4.1a print release","Arm, roller and floor analysed in CalculiX, a 3 mm casing trim to fit the printer, slide-in battery and PCB bays, and 68 parts released as print-ready files."],
+ ["Dec–Mar","Build and initial testing","Order the PCB, print the chassis, bench-test the drive and cutter loops.",1],
+ ["April 2027","Final prototype","Fixes from testing frozen into the final prototype.",1]
 ];
 document.getElementById("tl").innerHTML=steps.map(s=>`<li class="${s[3]?"next":""}"><time>${s[0]}</time><h3>${s[1]}</h3><p>${s[2]}</p></li>`).join("");
 const sk=[["Hardware and electronics",["Circuit and PCB design (EasyEDA)","SPICE simulation (ngspice, LTspice)","Power electronics","ESP32, ROCK 5C, CAN bus"]],["Mechanical and analysis",["CAD (FreeCAD, Onshape)","FEA (CalculiX)","Resin and FDM 3D printing","Engineering drawings"]],["Software",["Python, C","Excel VBA","Workflow automation","UI design"]],["GIS and field",["ArcGIS Pro, Survey123","ArcGIS Notebooks","Asset inspection","Municipal workflows"]]];
