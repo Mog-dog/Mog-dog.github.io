@@ -104,6 +104,7 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .big{font-family:Archivo,sans-serif;font-size:30px;font-weight:800;color:var(--green);display:block;line-height:1.1}
 .viewer{position:relative;margin-top:18px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fbfdfb,#dfe9e2)}
 model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
+.turn{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:0 0 20px}.turn figure{margin:0;background:#f1f4f1;border-radius:14px;overflow:hidden}.turn img{display:block;width:100%;height:auto}.turn figcaption{padding:10px 14px;font-size:.92rem;color:#444}
 .seg{display:inline-flex;background:var(--pale);border-radius:10px;padding:4px;gap:4px;margin-top:18px;flex-wrap:wrap}
 .seg button{font:600 15px Inter,sans-serif;border:0;border-radius:8px;padding:10px 16px;min-height:44px;background:none;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--green);color:#fff}
@@ -264,6 +265,10 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
 
   <div class="panel" role="tabpanel" id="p-cad" aria-labelledby="t-cad" hidden>
     <p class="lead">The KESTRAL v4.1 assembly. Drag to orbit, scroll or pinch to zoom. Switch between the full assembly with the frame and enclosure on, and the bare printed chassis.</p>
+    <div class="turn">
+      <figure><img src="img/kestral_printed_turntable.gif" alt="Turntable animation of the 3D-printed KESTRAL V4.1a chassis with the hood off, showing the battery and PCB holders, floor sectors and arm hold-downs" loading="lazy"><figcaption><b>V4.1a printed build</b> (Dec 2026). Hood off to show the new battery and PCB holders, six floor sectors (green) and arm hold-downs.</figcaption></figure>
+      <figure><img src="img/kestral_hood_turntable.gif" alt="Turntable animation of the original KESTRAL V4.1 with the purple hood enclosure on" loading="lazy"><figcaption><b>V4.1 original</b> with the hood enclosure on.</figcaption></figure>
+    </div>
     <div class="seg" role="group" aria-label="Model version">
       <button type="button" id="m-frame" aria-pressed="true">With frame on</button>
       <button type="button" id="m-printed" aria-pressed="false">Printed chassis</button>
