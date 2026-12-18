@@ -155,7 +155,7 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
   </div>
 
   <div class="panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
-    <p class="lead">From the first chassis concept in July to print-ready parts in December. Each milestone below comes from the project files.</p>
+    <p class="lead">From the first schematic in July to print-ready parts in December. Each milestone below comes from the project files.</p>
     <ol class="tl" id="tl"></ol>
   </div>
 
@@ -480,17 +480,19 @@ footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute)}
 <script>
 {
 const steps=[
- ["July 2026","KESTREL chassis V1","First concept: four motor drums and spiked wheels."],
- ["Oct 2026","KESTREL chassis V2","Spider arms on a round two-deck chassis."],
+ ["Mid July 2026","Electrical schematic V1.0","First full mower schematic."],
+ ["Early Sept","KESTREL chassis V1","First concept: four motor drums and spiked wheels."],
+ ["Early Oct","KESTREL chassis V2","Spider arms on a round two-deck chassis."],
+ ["Mid Oct","Electrical schematic V2.4","Second schematic revision."],
  ["Oct 20","Concept and block diagram","Subsystem block diagram for the mower, dock and app."],
  ["Nov 4–5","Function structure","Black-box model and two function structures for the charging station and phone app: mowing with live monitoring, and return, docking and charging with data sync. 17 station functions mapped."],
  ["Nov 12","Printable frame","Split a 3-piece frame that could not fit the resin printer into 6 ramps and a top plate, cutting printed volume by 55% while keeping the floor interlock unchanged."],
  ["Nov 13","Power and charging circuit","Back-to-back P-FET charge path with reverse-battery protection. SPICE showed the old single-FET design could never block charging, so it was replaced."],
- ["Nov 13–26","Electrical schematics V1.0 and V2.4","First full mower schematic, then a second revision, alongside BOMs, control models and the dock charging simulation."],
+ ["Mid Nov","Electrical schematic V3.2","Four subsystems on one schematic: ROCK 5C, two ESP32 controllers on CAN, motor and actuator drivers and battery current sensing."],
  ["Nov 20","KESTREL chassis V4.1","263-part assembly: floor, battery and PCB platforms, four drive arms, mecanum wheels, cutting mechanism and hood."],
- ["Dec 2–3","Electrical schematic V3.2, one board","Four subsystems on one board: ROCK 5C, two ESP32 controllers on CAN, motor and actuator drivers and battery current sensing. 387 parts on the V4.1 PCB. Milestone 3."],
+ ["End of Nov","KESTREL V4.1 PCB","V3.2 schematic laid out on one 323 × 227 mm board with 387 parts. Presented with the V4.1 CAD at Milestone 3 (Dec 2–3)."],
  ["Dec 3","Charging-state simulation","Simulated 8 operating states in ngspice, from charging to a 35 A stall surge. Found a marginal 2.3 V sense signal and changed a resistor to fix it."],
- ["Dec 15","FEA and V4.1a print release","Arm, roller and floor analysed in CalculiX, a 3 mm casing trim to fit the printer, slide-in battery and PCB bays, and 68 parts released as print-ready files."],
+ ["Late Nov – Dec 15","FEA and V4.1a print release","Arm, roller and floor analysed in CalculiX, a 3 mm casing trim to fit the printer, slide-in battery and PCB bays, and 68 parts released as print-ready files."],
  ["Dec–Mar","Build and initial testing","Order the PCB, print the chassis, bench-test the drive and cutter loops.",1],
  ["April 2027","Final prototype","Fixes from testing frozen into the final prototype.",1]
 ];
