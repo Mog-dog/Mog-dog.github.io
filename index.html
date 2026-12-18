@@ -34,7 +34,7 @@ nav b{font-family:Archivo,sans-serif;font-size:18px;margin-right:auto}
 nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 2px;opacity:.9}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 </style>
-<nav><div class="wrap"><b>Morgan Cole</b><a href="#kestral">KESTRAL mower</a><a href="#experience">Experience</a><a href="#coursework">Electives</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Morgan Cole</b><a href="#kestrel">KESTREL mower</a><a href="#experience">Experience</a><a href="#coursework">Electives</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .hero{background:var(--green);color:#fff}
@@ -53,9 +53,9 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
     <h1>Electrical engineer for controls, robotics and embedded systems</h1>
     <p>Final-year Electrical Engineering student at the University of New Brunswick, graduating in 2027. I like building machines that sense, decide and move, from the schematic to the printed part.</p>
     <ul class="facts"><li>BScE Electrical, UNB</li><li>3 summers, municipal engineering</li><li>Canadian Armed Forces veteran</li><li>English and French</li></ul>
-    <a class="cta" href="#kestral">See the KESTRAL mower</a>
+    <a class="cta" href="#kestrel">See the KESTREL mower</a>
   </div>
-  <figure><img src="img/hero.jpg" alt="CAD render of the KESTRAL autonomous mower: round printed chassis, four mecanum wheels on long arms, and two vented electronics bays"><figcaption>KESTRAL v4.1a, the autonomous mower chassis I am designing for my capstone (CAD, Dec 2026)</figcaption></figure>
+  <figure><img src="img/hero.jpg" alt="CAD render of the KESTREL autonomous mower: round printed chassis, four mecanum wheels on long arms, and two vented electronics bays"><figcaption>KESTREL v4.1a, the autonomous mower chassis I am designing for my capstone (CAD, Dec 2026)</figcaption></figure>
 </div></header>
 
 <style>
@@ -128,8 +128,8 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
 @media(max-width:820px){.stages li,.gal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.k-intro,.two,.fea{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .track{grid-column:1/-1;grid-row:2}}
 </style>
-<section class="band" id="kestral"><div class="wrap">
-  <h2>KESTRAL: an autonomous lawn mower, charging station and app</h2>
+<section class="band" id="kestrel"><div class="wrap">
+  <h2>KESTREL: an autonomous lawn mower, charging station and app</h2>
   <div class="k-intro">
     <div>
       <p class="lead">Capstone design project (TME 4025, UNB, 2026–27). A robot mower that maps the lawn with a spinning LiDAR, drives on mecanum wheels, returns to a charging dock on its own, and is monitored from a phone app.</p>
@@ -145,7 +145,7 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
     </dl>
   </div>
 
-  <div class="tabs" role="tablist" aria-label="KESTRAL project sections" id="tabs">
+  <div class="tabs" role="tablist" aria-label="KESTREL project sections" id="tabs">
     <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
     <button role="tab" id="t-control" aria-controls="p-control" aria-selected="false">Control system</button>
     <button role="tab" id="t-power" aria-controls="p-power" aria-selected="false">Power simulations</button>
@@ -264,21 +264,21 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
   </div>
 
   <div class="panel" role="tabpanel" id="p-cad" aria-labelledby="t-cad" hidden>
-    <p class="lead">The KESTRAL v4.1 assembly. Drag to orbit, scroll or pinch to zoom. Switch between the full assembly with the frame and enclosure on, and the bare printed chassis.</p>
+    <p class="lead">The KESTREL v4.1 assembly. Drag to orbit, scroll or pinch to zoom. Switch between the full assembly with the frame and enclosure on, and the bare printed chassis.</p>
     <div class="turn">
-      <figure><img src="img/kestral_printed_turntable.gif" alt="Turntable animation of the 3D-printed KESTRAL V4.1a chassis with the hood off, showing the battery and PCB holders, floor sectors and arm hold-downs" loading="lazy"><figcaption><b>V4.1a printed build</b> (Dec 2026). Hood off to show the new battery and PCB holders, six floor sectors (green) and arm hold-downs.</figcaption></figure>
-      <figure><img src="img/kestral_hood_turntable.gif" alt="Turntable animation of the original KESTRAL V4.1 with the purple hood enclosure on" loading="lazy"><figcaption><b>V4.1 original</b> with the hood enclosure on.</figcaption></figure>
+      <figure><img src="img/kestrel_printed_turntable.gif" alt="Turntable animation of the 3D-printed KESTREL V4.1a chassis with the hood off, showing the battery and PCB holders, floor sectors and arm hold-downs" loading="lazy"><figcaption><b>V4.1a printed build</b> (Dec 2026). Hood off to show the new battery and PCB holders, six floor sectors (green) and arm hold-downs.</figcaption></figure>
+      <figure><img src="img/kestrel_hood_turntable.gif" alt="Turntable animation of the original KESTREL V4.1 with the purple hood enclosure on" loading="lazy"><figcaption><b>V4.1 original</b> with the hood enclosure on.</figcaption></figure>
     </div>
     <div class="seg" role="group" aria-label="Model version">
       <button type="button" id="m-frame" aria-pressed="true">With frame on</button>
       <button type="button" id="m-printed" aria-pressed="false">Printed chassis</button>
     </div>
     <div class="viewer">
-      <model-viewer id="mv" src="models/kestral_frame.glb" poster="img/render_v41.jpg" alt="Interactive 3D model of the KESTRAL mower with four mecanum wheels" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 62deg auto" field-of-view="30deg" loading="lazy" interaction-prompt="none"></model-viewer>
+      <model-viewer id="mv" src="models/kestrel_frame.glb" poster="img/render_v41.jpg" alt="Interactive 3D model of the KESTREL mower with four mecanum wheels" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 62deg auto" field-of-view="30deg" loading="lazy" interaction-prompt="none"></model-viewer>
       <span class="hint" id="mvhint">Loading model (10–15 MB)…</span>
     </div>
     <p class="cap" id="mvcap">Full assembly from the v4.1 master: enclosure, frame, arms, mecanum wheels and cutter.</p>
-    <figure class="fig wide"><img src="img/render_v41.jpg" alt="Rendered KESTRAL v4.1 with a purple round enclosure, grey arms and four mecanum wheels"><figcaption>KESTRAL v4.1 render from the Milestone 3 report.</figcaption></figure>
+    <figure class="fig wide"><img src="img/render_v41.jpg" alt="Rendered KESTREL v4.1 with a purple round enclosure, grey arms and four mecanum wheels"><figcaption>KESTREL v4.1 render from the Milestone 3 report.</figcaption></figure>
   </div>
 </div></section>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
@@ -502,10 +502,10 @@ function show(n,focus){
   if(n==="cad"&&!modelLoaded){modelLoaded=true;setModel("frame")}
 }
 tabs.forEach((t,i)=>{
-  t.addEventListener("click",()=>{const n=t.id.slice(2);history.replaceState(null,"","#kestral-"+n);show(n)});
+  t.addEventListener("click",()=>{const n=t.id.slice(2);history.replaceState(null,"","#kestrel-"+n);show(n)});
   t.addEventListener("keydown",e=>{let j=i;if(e.key==="ArrowRight")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;else return;e.preventDefault();tabs[j].click();show(names[j],true)});
 });
-const fromHash=()=>{const h=location.hash.replace("#","");if(h.startsWith("kestral-")){show(h.slice(8));document.getElementById("kestral").scrollIntoView()}};
+const fromHash=()=>{const h=location.hash.replace("#","");if(h.startsWith("kestrel-")){show(h.slice(8));document.getElementById("kestrel").scrollIntoView()}};
 addEventListener("hashchange",fromHash);fromHash();
 
 const states=[["Mowing",-7.62],["Charging, asleep",4.63],["Charging, awake",4.02],["Topping off",1.21],["Full, resting",-0.34],["Battery reversed",0],["Dock off, switch on",-1.65],["Motor stall surge",-35.4]];
@@ -527,7 +527,7 @@ svg.innerHTML=g;}
 
 const mv=document.getElementById("mv"),hint=document.getElementById("mvhint");
 const caps={frame:"Full assembly from the v4.1 master: enclosure, frame, arms, mecanum wheels and cutter.",printed:"Printed chassis (v4.1a): six floor sectors, arms and casings, electronics bays with lids, wheel hubs and TPU rollers."};
-const models={printed:"models/kestral_printed.glb",frame:"models/kestral_frame.glb"};
+const models={printed:"models/kestrel_printed.glb",frame:"models/kestrel_frame.glb"};
 function setModel(k){mv.src=models[k];hint.textContent="Loading model ("+(k==="frame"?"about 10 MB":"about 15 MB")+")…";document.getElementById("mvcap").textContent=caps[k];hint.hidden=false;document.getElementById("m-printed").setAttribute("aria-pressed",k==="printed");document.getElementById("m-frame").setAttribute("aria-pressed",k==="frame")}
 mv.addEventListener("progress",e=>{const p=Math.round((e.detail.totalProgress||0)*100);hint.textContent=p<100?`Loading model… ${p}%`:"Drag to orbit · scroll to zoom"});
 mv.addEventListener("error",()=>{hint.textContent="The 3D model could not load in this browser."});
