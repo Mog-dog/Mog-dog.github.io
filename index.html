@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgan Cole portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1612);--ink:light-dark(#14201a,#e9efe9);--mute:light-dark(#506058,#a4b3aa);--green:light-dark(#1f6b3a,#2f8f52);--deep:light-dark(#123d24,#0b2416);--pale:light-dark(#eef5ef,#16221b);--line:light-dark(#d6e2d9,#26352c);--orange:#ff6a13}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:68ch}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 2px;opacity:.9}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+</style>
+<nav><div class="wrap"><b>Morgan Cole</b><a href="#kestral">KESTRAL mower</a><a href="#experience">Experience</a><a href="#coursework">Electives</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,56px);font-weight:800}
+.hero p{font-size:18px;max-width:46ch;margin:18px 0 0;color:#e6f2e9}
+.hero figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero figcaption{background:#0d2b19;color:#cfe3d5;font-size:13.5px;padding:8px 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.cta{display:inline-block;margin-top:24px;background:var(--orange);color:#1a0d04;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Electrical engineer for controls, robotics and embedded systems</h1>
+    <p>Final-year Electrical Engineering student at the University of New Brunswick, graduating in 2027. I like building machines that sense, decide and move, from the schematic to the printed part.</p>
+    <ul class="facts"><li>BScE Electrical, UNB</li><li>3 summers, municipal engineering</li><li>Canadian Armed Forces veteran</li><li>English and French</li></ul>
+    <a class="cta" href="#kestral">See the KESTRAL mower</a>
+  </div>
+  <figure><img src="img/hero.jpg" alt="CAD render of the KESTRAL autonomous mower: round printed chassis, four mecanum wheels on long arms, and two vented electronics bays"><figcaption>KESTRAL v4.1a, the autonomous mower chassis I am designing for my capstone (CAD, Dec 2026)</figcaption></figure>
+</div></header>
+
+<style>
+.k-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:18px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border-radius:12px;overflow:hidden;align-self:start;margin:0}
+.specs div{background:var(--pale);padding:14px 16px}
+.specs dt{font-size:13px;color:var(--mute)}
+.specs dd{margin:2px 0 0;font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;margin-top:28px;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:none;font:600 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:12px 14px;min-height:44px;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--green);border-color:var(--green)}
+.tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.panel{padding-top:28px}
+.panel[hidden]{display:none}
+.panel>p.lead{margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+.card{background:var(--pale);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card p{margin:0 0 10px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.kv div{background:var(--bg);padding:14px 16px}
+.kv b{display:block;font-family:Archivo,sans-serif;font-size:26px;color:var(--green);line-height:1.15}
+.kv span{font-size:14px;color:var(--mute)}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:20px}
+.diagram svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.tl{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.tl li{position:relative;padding:0 0 22px 40px}
+.tl li::before{content:"";position:absolute;left:2px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
+.tl li.next::before{background:var(--orange)}
+.tl time{font-size:14px;font-weight:600;color:var(--green)}
+.tl li.next time{color:var(--orange)}
+.tl h3{margin:2px 0 4px}
+.tl p{margin:0;max-width:72ch}
+.bars{margin-top:20px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.track{position:relative;height:18px}
+.track i{position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--mute)}
+.track s{position:absolute;top:2px;bottom:2px;border-radius:3px;text-decoration:none}
+.bar em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.fea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.fea figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.fea img{width:100%;height:230px;object-fit:contain;background:#fff;padding:10px}
+.fea figcaption{padding:12px 14px;background:var(--bg);flex:1;font-size:15px}
+.big{font-family:Archivo,sans-serif;font-size:30px;font-weight:800;color:var(--green);display:block;line-height:1.1}
+.viewer{position:relative;margin-top:18px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fbfdfb,#dfe9e2)}
+model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
+.seg{display:inline-flex;background:var(--pale);border-radius:10px;padding:4px;gap:4px;margin-top:18px;flex-wrap:wrap}
+.seg button{font:600 15px Inter,sans-serif;border:0;border-radius:8px;padding:10px 16px;min-height:44px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#3d4d44;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:999px}
+.stages{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:22px}
+.stages li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);padding:20px;background:var(--pale);border-radius:14px;align-items:start}
+.st-n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font:800 16px Archivo,sans-serif;margin-bottom:8px}
+.st-txt h3{margin-bottom:8px}.st-txt p{margin:0}
+.st-img{display:grid;gap:10px}
+.st-img img,.fig img{background:#fff;border-radius:8px;width:100%;height:auto}
+.st-img img{border:1px solid var(--line);padding:6px}
+.st-img img.eq{padding:10px}
+.fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.fig img{border-radius:0;padding:8px}
+.fig.dark img{background:#000;padding:0}
+.fig figcaption{padding:10px 14px;background:var(--bg);font-size:14.5px;flex:1}
+.fig.wide{margin-top:20px}
+.sub{margin:34px 0 0;font-size:22px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.gal .fig a{display:block}
+@media(max-width:820px){.stages li,.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.k-intro,.two,.fea{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="kestral"><div class="wrap">
+  <h2>KESTRAL: an autonomous lawn mower, charging station and app</h2>
+  <div class="k-intro">
+    <div>
+      <p class="lead">Capstone design project (TME 4025, UNB, 2026–27). A robot mower that maps the lawn with a spinning LiDAR, drives on mecanum wheels, returns to a charging dock on its own, and is monitored from a phone app.</p>
+      <p>The chassis is designed to be 3D printed, with resin parts on a 224 × 126 mm build plate and TPU rollers on a desktop printer. That constraint drove most of the mechanical decisions, and every load-bearing part was checked with finite element analysis before printing.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Main computer</dt><dd>ROCK 5C (vision, path planning)</dd></div>
+      <div><dt>Drive and cutter controllers</dt><dd>ESP32 boards on a CAN bus</dd></div>
+      <div><dt>Power</dt><dd>12 V 20 Ah LiFePO4</dd></div>
+      <div><dt>Drive</dt><dd>4 mecanum wheels, 40 TPU 95A rollers</dd></div>
+      <div><dt>Sensing</dt><dd>Two-line spinning LiDAR, front camera</dd></div>
+      <div><dt>Tools</dt><dd>FreeCAD, Onshape, CalculiX, EasyEDA, ngspice</dd></div>
+    </dl>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="KESTRAL project sections" id="tabs">
+    <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
+    <button role="tab" id="t-control" aria-controls="p-control" aria-selected="false">Control system</button>
+    <button role="tab" id="t-power" aria-controls="p-power" aria-selected="false">Power simulations</button>
+    <button role="tab" id="t-fea" aria-controls="p-fea" aria-selected="false">FEA</button>
+    <button role="tab" id="t-schematics" aria-controls="p-schematics" aria-selected="false">Circuit schematics</button>
+    <button role="tab" id="t-cad" aria-controls="p-cad" aria-selected="false">3D CAD model</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+    <p class="lead">From function structure to print-ready parts in six weeks. Each milestone below comes from the project files, with the numbers that came out of it.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-control" aria-labelledby="t-control" hidden>
+    <p class="lead">How the drive controller was derived, in seven steps: model one wheel, connect the wheel to the ground through its rollers, stack all four wheels into one matrix, add the body's dynamics, and then split the result back into simple loops that a small microcontroller can run.</p>
+    <div class="kv">
+      <div><b>30 rad/s</b><span>Inner loop crossover</span></div>
+      <div><b>73°</b><span>Inner loop phase margin</span></div>
+      <div><b>6 states</b><span>Position, heading and their rates</span></div>
+      <div><b>0.39 s</b><span>Camera delay it can tolerate</span></div>
+    </div>
+    <ol class="stages">
+      <li><div class="st-txt"><span class="st-n">1</span><h3>One wheel channel</h3><p>Each wheel is a 12 V gearmotor driven by a PWM duty cycle. Kirchhoff's voltage law gives the armature circuit, and a torque balance on the rotor, the 51:1 gearbox and the wheel gives the mechanics. The winding inductance is tiny, so the current follows the voltage almost instantly: I = (V·D − K<sub>b</sub>·ν) / R.</p></div>
+        <div class="st-img"><a href="img/ctl_motor.png" target="_blank"><img src="img/ctl_motor.png" alt="Drawing of one drive channel: motor driver, armature resistance and inductance, back-EMF, rotor, gearbox and wheel with the torques on each"></a><a href="img/eq_motor.png" target="_blank"><img class="eq" src="img/eq_motor.png" alt="Armature current equation with inductance set to zero"></a></div></li>
+      <li><div class="st-txt"><span class="st-n">2</span><h3>Wheel to roller</h3><p>A mecanum wheel touches the ground through a free-spinning roller set at 45°. The roller can slide along its own axis but not across it, so only the part of the ground speed across the roller is driven by the wheel. That one no-slip condition, n̂·v = n̂·(rω û<sub>x</sub>), links wheel spin to how the wheel centre moves.</p></div>
+        <div class="st-img"><a href="img/ctl_roller.png" target="_blank"><img src="img/ctl_roller.png" alt="Top view of one wheel showing the 45 degree roller, the wheel centre velocity and the no-slip direction"></a><a href="img/ctl_orient.png" target="_blank"><img src="img/ctl_orient.png" alt="The four roller orientations, s equals plus or minus one for each wheel"></a></div></li>
+      <li><div class="st-txt"><span class="st-n">3</span><h3>All four wheels in one matrix</h3><p>Each wheel centre moves with the body plus the turn rate times its lever arm. Writing the roller condition for all four wheels gives one 4 × 3 matrix H that maps body motion (forward, sideways, turning) to the four wheel speeds, with L = l<sub>x</sub> + l<sub>y</sub> = 0.541 m. Its pseudo-inverse goes the other way, wheel encoders to body speed, which is the odometry.</p></div>
+        <div class="st-img"><a href="img/ctl_geom.png" target="_blank"><img src="img/ctl_geom.png" alt="Chassis geometry with the four wheel positions at half wheelbase 0.1165 m and half track 0.4244 m"></a><a href="img/eq_H.png" target="_blank"><img class="eq" src="img/eq_H.png" alt="Inverse kinematics: wheel speeds equal one over r times H times body velocity"></a><a href="img/eq_fk.png" target="_blank"><img class="eq" src="img/eq_fk.png" alt="Forward kinematics matrix from wheel speeds to body velocity"></a></div></li>
+      <li><div class="st-txt"><span class="st-n">4</span><h3>Forces on the body</h3><p>The same matrix, transposed, turns the four roller forces into a net force and turning moment on the chassis: W = Hᵀ F. Newton–Euler in the rotating body frame then gives the body dynamics, and substituting the motor model folds the motor inertia and damping into equivalent mass, damping and gain matrices.</p></div>
+        <div class="st-img"><a href="img/ctl_forces.png" target="_blank"><img src="img/ctl_forces.png" alt="Free body diagram of the chassis with the four roller forces"></a><a href="img/eq_meq.png" target="_blank"><img class="eq" src="img/eq_meq.png" alt="Combined equation with equivalent mass M_eq, gain K_i and damping B_eq"></a></div></li>
+      <li><div class="st-txt"><span class="st-n">5</span><h3>Full state-space model</h3><p>Everything goes into one model with six states (X, Y, heading and their rates), four inputs (the duty cycles) and the mowing load as a disturbance. The block diagram shows how the motor, the kinematics and the body connect.</p></div>
+        <div class="st-img"><a href="img/eq_ss.png" target="_blank"><img src="img/eq_ss.png" alt="State-space matrices A, B and E of the drive model"></a><a href="img/ctl_block.png" target="_blank"><img src="img/ctl_block.png" alt="Block diagram of the full drive model from PWM duty to position"></a></div></li>
+      <li><div class="st-txt"><span class="st-n">6</span><h3>Split into simple loops</h3><p>A change of variables on the duty cycles (matrix Q) separates the model into independent modes: forward, sideways, turning, and a "squeeze" mode where the wheels fight each other and only make heat. Each useful mode is a first-order plant: G<sub>x</sub> = 0.976 / (0.051 s + 1) and G<sub>ψ</sub> = 1.805 / (0.021 s + 1).</p></div>
+        <div class="st-img"><a href="img/eq_Q.png" target="_blank"><img class="eq" src="img/eq_Q.png" alt="Mode transform D equals Q times mode duties"></a><a href="img/eq_Gx.png" target="_blank"><img class="eq" src="img/eq_Gx.png" alt="Transfer function for forward and sideways motion"></a><a href="img/eq_Gpsi.png" target="_blank"><img class="eq" src="img/eq_Gpsi.png" alt="Transfer function for turning"></a></div></li>
+      <li><div class="st-txt"><span class="st-n">7</span><h3>Controller</h3><p>Each mode gets a PI loop whose zero cancels the plant pole, set for a 30 rad/s crossover: K<sub>p</sub> 1.56, K<sub>i</sub> 30.7 forward and K<sub>p</sub> 0.35, K<sub>i</sub> 16.6 turning, 73° phase margin. An outer position loop (K = 3 s⁻¹) uses a complementary filter that trusts the encoders short-term and the camera long-term, which corrects for wheel slip.</p></div>
+        <div class="st-img"><a href="img/ctl_cascade.png" target="_blank"><img src="img/ctl_cascade.png" alt="Cascaded control block diagram with inner encoder speed loop and outer camera position loop"></a><a href="img/eq_gains.png" target="_blank"><img class="eq" src="img/eq_gains.png" alt="PI gain calculation and phase margin"></a><a href="img/eq_fusion.png" target="_blank"><img class="eq" src="img/eq_fusion.png" alt="Complementary filter update equations"></a></div></li>
+    </ol>
+    <div class="diagram"><svg id="step" viewBox="0 0 900 240" role="img" aria-label="Simulated step response of the wheel speed loop"></svg></div>
+    <p class="cap">Wheel-speed loop, step response of the closed loop from the design model: it reaches 95% of the commanded speed in about 0.1 s.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Cutter control</h3>
+        <p>The blade motor holds 1,800 RPM with a PI governor and speed feed-forward. Mowing load sets the ground speed: at the 15 A current limit the mower can cut at up to 0.57 m/s.</p>
+        <p>The blade stops in 2 s on any fault, inside the 3 s benchmark in the US mower safety standard (16 CFR 1205).</p>
+      </div>
+      <figure class="fig"><a href="img/ctl_blade_loop.png" target="_blank"><img src="img/ctl_blade_loop.png" alt="Blade speed control loop block diagram: PI, ESC, winding, torque, rotor with grass load, and ESC RPM telemetry feedback"></a><figcaption>Blade speed loop with feed-forward and ESC telemetry feedback.</figcaption></figure>
+    </div>
+    <p class="cap">Figures from the TME 4025 Milestone 3 report (Dec 2026).</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-power" aria-labelledby="t-power" hidden>
+    <p class="lead">Two sets of simulations: the charging and power-path circuit in ngspice across eight operating states, and the drive, blade, height and LiDAR subsystems in Python before any hardware was built.</p>
+    <h3 class="sub">Charging circuit: the simulated netlist</h3>
+    <div class="two">
+      <figure class="fig"><a href="img/ps_spice.png" target="_blank"><img src="img/ps_spice.png" alt="ngspice netlist plot of the charging path: station current source, fuse, back-to-back P-FETs M1 and M2, gate driver M3, shunt, reverse-battery FET M4 and battery model"></a><figcaption>ngspice netlist as simulated, with parameters for station, load, battery voltage and internal resistance.</figcaption></figure>
+      <figure class="fig"><a href="img/ps_nodes.png" target="_blank"><img src="img/ps_nodes.png" alt="Clean schematic of the same circuit with every node named"></a><figcaption>The same circuit redrawn with node names used in the results.</figcaption></figure>
+    </div>
+    <h3 class="sub">Eight states, simulated</h3>
+    <div class="gal" id="states"></div>
+    <div class="bars" id="bars"></div>
+    <p class="cap">Battery current in each state (positive = charging): 20 Ah LiFePO4, 5 A charger, 2 mΩ current shunt.</p>
+    <div class="two">
+      <div class="card">
+        <h3>What the simulations caught</h3>
+        <p><b>A charge switch that could never switch off.</b> The first design used one low-side MOSFET whose body diode kept conducting: 1.3 A still flowed with the gate off. It was replaced with two back-to-back P-channel FETs.</p>
+        <p><b>A marginal logic signal.</b> The charger-present sense reached only 2.31–2.54 V at the main computer's input. Changing one resistor from 10 k to 12 k raised it to 2.75–2.95 V.</p>
+      </div>
+      <div class="card">
+        <h3>Design rules that came out of it</h3>
+        <p><b>Back-feed.</b> With the dock unpowered and the charge switch left on, 1.3 A flows back into the station, so the firmware checks the sense line with charging off before it switches on.</p>
+        <p><b>Heat.</b> A 35 A stall puts 6.7 W into the reverse-battery FET for an instant, so it gets a 2.5 cm² copper pour with vias on both layers.</p>
+      </div>
+    </div>
+    <h3 class="sub">Subsystem simulations</h3>
+    <div class="gal g2">
+      <figure class="fig"><a href="img/sim_drive.png" target="_blank"><img src="img/sim_drive.png" alt="Drive simulation plots over 12 seconds: body velocities, heading, wheel currents and wheel direction states"></a><figcaption>Drive, open loop at 0.5 duty: forward, sideways, turn and stop segments, with wheel currents and directions.</figcaption></figure>
+      <figure class="fig"><a href="img/sim_blade.png" target="_blank"><img src="img/sim_blade.png" alt="Blade simulation: speed ramps to 1800 RPM, current, and brake"></a><figcaption>Blade: start, mow at 0.4 m/s, then brake to a stop. Speed, current and grass load.</figcaption></figure>
+      <figure class="fig"><a href="img/sim_height.png" target="_blank"><img src="img/sim_height.png" alt="Cutting height simulation: actuator travel and current spike at the home threshold"></a><figcaption>Cutting height: actuator homes on a current spike past 1.2 A, then moves to the 60 mm notch.</figcaption></figure>
+      <figure class="fig"><a href="img/sim_lidar.png" target="_blank"><img src="img/sim_lidar.png" alt="LiDAR puck speed rising to 3 revolutions per second within about half a second"></a><figcaption>LiDAR spin-up: reaches its 3 rev/s target in about 0.5 s.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-fea" aria-labelledby="t-fea" hidden>
+    <p class="lead">Linear static FEA in FreeCAD with CalculiX, at steady state (37 N per wheel) and under a 110 N bump, about three times that, as when a wheel hits a root. Target: under 10 MPa in parts printed from 34 MPa resin.</p>
+    <div class="fea">
+      <figure><img src="img/arm_vm.jpg" alt="Support arm von Mises stress plot, mostly blue with a small green spot near the joint"><figcaption><span class="big">4.5 MPa</span>Support arm peak stress under a 110 N bump, with the floor modelled as a contact. Under half the 10 MPa target.</figcaption></figure>
+      <figure><img src="img/arm_disp.jpg" alt="Support arm displacement plot, red at the wheel end fading to blue at the mount"><figcaption><span class="big">0.67 mm</span>Bearing bore lift on the same bump, and 0.23 mm at steady state. Deflection grows toward the wheel end of the casing.</figcaption></figure>
+      <figure><img src="img/roller_vm.jpg" alt="TPU roller von Mises stress plot, blue barrel with grip bumps and a few green bumps at the contact patch"><figcaption><span class="big">6.4 MPa</span>TPU 95A roller carrying the whole wheel load, the worst case. It squashes 0.38 mm and only the grip bumps in contact see stress.</figcaption></figure>
+    </div>
+    <div class="kv">
+      <div><b>≈700 kg</b><span>Even load the printed floor carries at 10 MPa</span></div>
+      <div><b>0.075 MPa</b><span>Floor stress with battery, PCB and gravity</span></div>
+      <div><b>330 MPa</b><span>Ø4 mm 7075 roller axle on a bump, factor of safety 1.5</span></div>
+      <div><b>3 mm</b><span>Casing trim so each arm fits the printer</span></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-schematics" aria-labelledby="t-schematics" hidden>
+    <p class="lead">The mower's main board, drawn in EasyEDA. It went from one microcontroller wired to the motor drivers, to separate drive, cutter and AI processors, to one board with its own power and charging section. Click any sheet to open it full size.</p>
+    <figure class="fig wide"><a href="img/sch_v32_full.png" target="_blank"><img src="img/sch_v32.png" alt="Schematic version 3.2: drive MCU, cutting and sensory MCU, main computer interface, charging and power sections on one sheet"></a><figcaption><b>Schematic v3.2</b>, the version the PCB was laid out from: drive MCU, cutting and sensory MCU, main computer connection, and the power and charging section.</figcaption></figure>
+    <h3 class="sub">How it got there</h3>
+    <div class="gal g2">
+      <figure class="fig"><a href="img/sch_v10.png" target="_blank"><img src="img/sch_v10.png" alt="Schematic version 1.0: one ESP32 connected to motor drivers and a 12 V input"></a><figcaption><b>v1.0</b>: one ESP32 wired straight to the motor drivers.</figcaption></figure>
+      <figure class="fig"><a href="img/sch_v24.png" target="_blank"><img src="img/sch_v24.png" alt="Schematic version 2.4 split into drive MCU, AI MPU and cutting and sensory MCU blocks"></a><figcaption><b>v2.4</b>: split into a drive MCU, the AI processor and a cutting and sensory MCU.</figcaption></figure>
+    </div>
+    <h3 class="sub">PCB</h3>
+    <div class="gal g2">
+      <figure class="fig dark"><a href="img/pcb_layout.jpg" target="_blank"><img src="img/pcb_layout.jpg" alt="PCB layout of KESTREL V4.1 with power, battery, drive MCU, cutting and sensory MCU and LiDAR sections"></a><figcaption>KESTREL V4.1 board layout: power distribution, battery and charger connections, drive MCU, cutting and sensory MCU.</figcaption></figure>
+      <figure class="fig dark"><a href="img/pcb_3d.jpg" target="_blank"><img src="img/pcb_3d.jpg" alt="3D render of the KESTREL V4.1 circuit board"></a><figcaption>3D view of the assembled board.</figcaption></figure>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Power path</h3><p>Charging runs through a fuse and two back-to-back P-channel FETs that the main computer switches. A third FET blocks a reversed battery, and an INA219 on a 2 mΩ shunt measures battery current both ways.</p></div>
+      <div class="card"><h3>Architecture</h3><p>The ROCK 5C does vision and path planning. Two ESP32s handle the real-time work, the drive loops and the cutter, and talk to it over a CAN bus.</p></div>
+    </div>
+    <p class="cap">Schematics and PCB from the TME 4025 Milestone 3 report (Dec 2026).</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-cad" aria-labelledby="t-cad" hidden>
+    <p class="lead">The KESTRAL v4.1 assembly. Drag to orbit, scroll or pinch to zoom. Switch between the full assembly with the frame and enclosure on, and the bare printed chassis.</p>
+    <div class="seg" role="group" aria-label="Model version">
+      <button type="button" id="m-frame" aria-pressed="true">With frame on</button>
+      <button type="button" id="m-printed" aria-pressed="false">Printed chassis</button>
+    </div>
+    <div class="viewer">
+      <model-viewer id="mv" alt="Interactive 3D model of the KESTRAL mower with four mecanum wheels" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 62deg 1.6m" loading="lazy" interaction-prompt="none"></model-viewer>
+      <span class="hint" id="mvhint">Loading model (10–15 MB)…</span>
+    </div>
+    <p class="cap" id="mvcap">Full assembly from the v4.1 master: enclosure, frame, arms, mecanum wheels and cutter.</p>
+    <figure class="fig wide"><img src="img/render_v41.jpg" alt="Rendered KESTRAL v4.1 with a purple round enclosure, grey arms and four mecanum wheels"><figcaption>KESTRAL v4.1 render from the Milestone 3 report.</figcaption></figure>
+  </div>
+</div></section>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+
+
+<style>
+.exp{background:var(--deep);color:#e8f1ea}
+.exp .lead{color:#b9cdbf}
+.when{font-size:14px;color:#9fc4aa;font-weight:600}
+.exp b{color:#fff}
+.exp h3{color:#fff}
+.exp pre{background:#07170e;color:#d7e9dc;border-radius:10px;padding:14px 16px;margin:14px 0 0}
+.xtabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;margin-top:24px;border-bottom:2px solid #2d4a37;scrollbar-width:thin}
+.xtabs button{flex:none;font:600 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:12px 14px;min-height:44px;color:#9fb8a7;cursor:pointer}
+.xtabs button[aria-selected=true]{color:#fff;border-color:var(--orange)}
+.xtabs button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.xp{padding-top:24px}.xp[hidden]{display:none}
+.xgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:18px;align-items:start}
+.xcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.xcard{background:#0b2a18;border:1px solid #2d4a37;border-radius:12px;padding:16px 18px}
+.xcard p{margin:6px 0 0;color:#c9dccf}
+.xcard button{margin-top:10px}
+.xkv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#2d4a37;border-radius:12px;overflow:hidden;margin-top:18px}
+.xkv div{background:#0b2a18;padding:12px 14px}.xkv b{display:block;font:800 24px Archivo,sans-serif;color:var(--orange)}.xkv span{font-size:13.5px;color:#b9cdbf}
+.term{background:#07170e;border:1px solid #2d4a37;border-radius:12px;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0d2216;font-size:13px;color:#9fb8a7}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3b5446;display:inline-block}
+.term .bar span{margin-left:6px}
+.term .bar button{margin-left:auto}
+.term pre{margin:0;border-radius:0;min-height:300px;max-height:440px;overflow:auto;white-space:pre-wrap}
+.ok{color:#7fe0a0}.bad{color:#ff9a6a}.dim{color:#7f9a88}.hl{color:#ffd28a}
+.nb{display:grid;gap:12px}
+.cell{background:#07170e;border:1px solid #2d4a37;border-radius:10px;overflow:hidden}
+.cell header{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0d2216;font-size:14px}
+.cell header em{font-style:normal;color:#9fb8a7;font-family:ui-monospace,monospace;font-size:12.5px}
+.cell .out{padding:10px 14px;font:13.5px/1.55 ui-monospace,monospace;color:#d7e9dc;min-height:24px}
+.st{margin-left:auto;font-size:12.5px;color:#9fb8a7}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pane{border:1px solid #2d4a37;border-radius:8px;padding:8px 10px}
+.chk{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.chk s{text-decoration:none;font-size:12px;border-radius:999px;padding:1px 8px;background:#3b5446;color:#cfe}
+.chk s.g{background:#1f8a4c;color:#fff}
+.btn{background:var(--orange);color:#1a0d04;border:0;border-radius:8px;font:600 14px Inter,sans-serif;padding:8px 12px;min-height:40px;cursor:pointer}
+.btn.ghost{background:transparent;color:#e8f1ea;border:1px solid #4c6a57}
+.lidar{background:#07170e;border:1px solid #2d4a37;border-radius:12px;padding:10px}
+.lidar canvas{width:100%;height:auto;display:block}
+.ltab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.ltab th,.ltab td{padding:6px 8px;border-bottom:1px solid #2d4a37;text-align:right;font-variant-numeric:tabular-nums}
+.ltab th:first-child,.ltab td:first-child{text-align:left}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}
+.flow span{background:#0b2a18;border:1px solid #2d4a37;border-radius:8px;padding:8px 12px}
+.flow i{font-style:normal;color:var(--orange)}
+.note{font-size:13.5px;color:#9fb8a7;margin-top:8px}
+.other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:860px){.xgrid,.xcards,.other,.panes{grid-template-columns:minmax(0,1fr)}.xkv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band exp" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="xtabs" role="tablist" aria-label="Experience sections" id="xtabs">
+    <button role="tab" id="x-gbw" aria-controls="xp-gbw" aria-selected="true">Grand Bay-Westfield</button>
+    <button role="tab" id="x-gis" aria-controls="xp-gis" aria-selected="false" tabindex="-1">GIS asset automation</button>
+    <button role="tab" id="x-lidar" aria-controls="xp-lidar" aria-selected="false" tabindex="-1">LiDAR elevations</button>
+    <button role="tab" id="x-plow" aria-controls="xp-plow" aria-selected="false" tabindex="-1">Plow route converter</button>
+    <button role="tab" id="x-other" aria-controls="xp-other" aria-selected="false" tabindex="-1">Other experience</button>
+  </div>
+
+  <div class="xp" role="tabpanel" id="xp-gbw" aria-labelledby="x-gbw">
+    <h3>Engineering Assistant, Municipality of Grand Bay-Westfield</h3>
+    <div class="when">Summers 2024, 2025, 2026 · Grand Bay-Westfield, NB</div>
+    <p class="lead" style="margin-top:10px">Worked with a Professional Engineer and the Operations Manager on asset inspections, work orders and budget analysis, and wrote the tools that moved the transportation department's asset data onto ArcGIS Online.</p>
+    <div class="xcards">
+      <div class="xcard"><h3>GIS asset automation</h3><p>ArcGIS Online notebook that builds a standard data structure for any asset type, configures it, and keeps the map up to date from field inspections every hour.</p><button class="btn ghost" data-go="gis" type="button">See it run</button></div>
+      <div class="xcard"><h3>LiDAR elevations</h3><p>Python script that projects pipe-to-surface elevations from live inspection data and a LiDAR elevation model.</p><button class="btn ghost" data-go="lidar" type="button">See it run</button></div>
+      <div class="xcard"><h3>Plow route converter</h3><p>Got the GIS plow routes loading in Geotab: reprojected the shapefile to the right coordinate system, then converted its table to dBASE IV with a checker script.</p><button class="btn ghost" data-go="plow" type="button">See it run</button></div>
+    </div>
+    <div class="xcard" style="margin-top:14px"><h3>GIS migration</h3><p>Moved the transportation data from local software to ArcGIS cloud storage, with inspection and maintenance workflows in Survey123, ArcGIS Notebooks and ArcGIS Pro.</p></div>
+  </div>
+
+  <div class="xp" role="tabpanel" id="xp-gis" aria-labelledby="x-gis" hidden>
+    <p class="lead">One ArcGIS Online notebook, three scripts. Point it at an asset type and it builds the storage, configures it to the department's standard, and then keeps the map current from inspections without anyone touching it.</p>
+    <div class="flow" aria-label="Data flow"><span>Survey123 inspection forms</span><i>→</i><span>Operations and Report tables</span><i>→</i><span>Hourly notebook run</span><i>→</i><span>Parent asset layer fields</span><i>→</i><span>Map symbology</span></div>
+    <div class="xgrid">
+      <div>
+        <h3>1 · Create the data storage standard</h3><p>Makes a parent asset layer with two related child tables, NAME_Operations and NAME_Report, so every asset type has the same structure.</p>
+        <h3>2 · Configure the storage</h3><p>A two-pane tool: the left side links GlobalIDs and GUIDs between parent and child, the right side adds the standard fields and aliases. Fields that already exist are skipped. It then generates the settings for step 3.</p>
+        <h3>3 · Automatic field updates</h3><p>Runs every hour from 8 am to 5 pm on weekdays during the summer season. It reads the newest inspection for each asset and writes it to the parent layer, which drives the map colours.</p>
+        <p><button class="btn" id="nb-run" type="button">Run notebook</button></p>
+      </div>
+      <div class="nb" id="nb">
+        <div class="cell"><header><b>[1]</b> Create Transportation Asset Data Storage Standard<span class="st" id="st1">waiting</span></header><div class="out" id="o1"></div></div>
+        <div class="cell"><header><b>[2]</b> Asset Storage Configuration<span class="st" id="st2">waiting</span></header><div class="out" id="o2">
+          <div class="panes"><div class="pane"><div class="dim">GUID / GlobalID links</div><div class="chk">Parent GlobalID<s data-k>check</s></div><div class="chk">Operations ParentGUID<s data-k>check</s></div><div class="chk">Report ParentGUID<s data-k>check</s></div></div>
+          <div class="pane"><div class="dim">Standard fields</div><div class="chk">Inspection fields<s data-k>add</s></div><div class="chk">Maintenance fields<s data-k>add</s></div><div class="chk">Aliases<s data-k>add</s></div></div></div><div id="o2b"></div></div></div>
+        <div class="cell"><header><b>[3]</b> Auto Field Trigger Updating<span class="st" id="st3">waiting</span></header><div class="out" id="o3"></div></div>
+      </div>
+    </div>
+    <p class="note">Re-creation of the notebook's run with a sample asset name. The code and data stay on the municipality's ArcGIS Online.</p>
+  </div>
+
+  <div class="xp" role="tabpanel" id="xp-lidar" aria-labelledby="x-lidar" hidden>
+    <p class="lead">Pipe depths come in from field inspections; ground elevations come from the LiDAR elevation model. The script combines them to project each pipe's elevation and its cover below the surface along the run.</p>
+    <div class="xgrid">
+      <div>
+        <h3>What it does</h3>
+        <p>1. Reads each structure's location and measured depth from the live inspection data.</p>
+        <p>2. Samples the LiDAR elevation model at each structure for the ground elevation.</p>
+        <p>3. Subtracts the depth to get the pipe elevation, then projects the pipe between structures against the ground profile.</p>
+        <p><button class="btn" id="li-run" type="button">Run projection</button></p>
+        <table class="ltab" aria-label="Projected elevations"><thead><tr><th>Structure</th><th>Ground (m)</th><th>Depth (m)</th><th>Pipe (m)</th></tr></thead><tbody id="ltb"></tbody></table>
+      </div>
+      <div class="lidar"><canvas id="lcv" width="900" height="420" role="img" aria-label="Animated profile: ground surface from LiDAR, structures, and projected pipe line with cover depth"></canvas></div>
+    </div>
+    <p class="note">Illustration with sample numbers, not the municipality's data.</p>
+  </div>
+
+  <div class="xp" role="tabpanel" id="xp-plow" aria-labelledby="x-plow" hidden>
+    <p class="lead">The town's plow routes had to load into Geotab, the fleet tracking system. The GIS export failed for two reasons, and fixing both got the routes onto the trucks.</p>
+    <div class="xcards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="xcard"><h3>1 · Coordinate system</h3><p>Changing the coordinate system in ArcGIS only changed how the layer was displayed; the exported file still held the old coordinates, so routes landed in the wrong place. The shapefile was run through an online map-format converter to actually reproject it into the coordinate system Geotab expects.</p></div>
+      <div class="xcard"><h3>2 · File format</h3><p>Geotab only accepts the route table as dBASE IV with exact field names. geocheck.py reads the file and flags its version; converttoIV.py rewrites it with the Group, Route and Segment fields Geotab wants.</p></div>
+    </div>
+    <div class="xkv"><div><b>314</b><span>Road segments</span></div><div><b>6</b><span>Priority groups</span></div><div><b>8</b><span>Plow routes</span></div><div><b>0</b><span>Blank fields found</span></div></div>
+    <div class="xgrid">
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span>geocheck.py → converttoIV.py</span><button class="btn" id="pl-run" type="button">Run</button></div><pre id="plterm" aria-live="polite"></pre></div>
+      <div><h3>converttoIV.py</h3><pre><code>df = pd.DataFrame([list(r) for r in table])
+df.columns = [n.upper() for n in table.field_names]
+
+# Rename to match Geotab spec
+df = df.rename(columns={"GROUP": "Group",
+                        "ROUTE": "Route",
+                        "SEGMENT": "Segment"})
+df = df[["Group", "Route", "Segment"]]
+
+# Text fields sized to the longest value
+specs = [f"{c} C({min(max(df[c].astype(str).map(len).max(), 1), 254)})"
+         for c in df.columns]
+
+out = dbf.Table(output_path, specs, codepage="cp1252")
+out.open(mode=dbf.READ_WRITE)
+for _, row in df.iterrows():
+    out.append(tuple(str(v) for v in row))
+out.close()</code></pre>
+      <p class="note">The checker output on the left is from running geocheck.py on the real export: it flags the version byte the tracking system rejects. The rewrite keeps three text fields sized to the data: Group C(10), Route C(28), Segment C(35).</p></div>
+    </div>
+  </div>
+
+  <div class="xp" role="tabpanel" id="xp-other" aria-labelledby="x-other" hidden>
+    <div class="other">
+      <div class="xcard"><h3>Automotive Technician, Canadian Armed Forces</h3><div class="when">Feb 2021 – Jan 2022</div><p>Replaced defective parts, did minor maintenance and attended technical training. Completed Basic Military Qualification.</p></div>
+      <div class="xcard"><h3>Labourer, QM Construction</h3><div class="when">Summer 2022</div><p>Road surveying, tools and equipment, and labour on heavy civil construction projects.</p></div>
+      <div class="xcard"><h3>Leadership</h3><div class="when">UNB</div><p>Undergraduate Engineering Society: VP Internal and VP Merch.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.cw{display:flex;flex-wrap:wrap;max-width:1240px;gap:2px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+.cw div{background:var(--bg);padding:20px;flex:1 1 200px}
+.cw p{margin:8px 0 0;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px}
+@media(max-width:820px){.cw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="coursework"><div class="wrap">
+  <h2>Technical electives</h2>
+  <p class="lead" style="margin-top:12px">The electives I chose in my BScE, on the controls, robotics, power and safety side.</p>
+  <div class="cw">
+    <div><span class="tag">Power</span><h3>Power Electronics</h3></div>
+    <div><span class="tag">Robotics</span><h3>Robotics</h3></div>
+    <div><span class="tag">Controls</span><h3>Modern Control System Applications</h3></div>
+    <div><span class="tag">Safety</span><h3>Safety-Critical Systems</h3></div>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
+.skills ul{list-style:none;padding:0;margin:8px 0 0}
+.skills li{padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--pale)" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="skills-grid"></div>
+</div></section>
+
+<style>
+.contact{background:var(--orange);color:#1a0d04}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+.contact p{margin:10px 0 0;font-size:18px;max-width:52ch}
+.mail{font-family:Archivo,sans-serif;font-size:clamp(20px,3vw,30px);font-weight:800;text-decoration:none;border-bottom:3px solid #1a0d04;overflow-wrap:anywhere}
+footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mute)}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Looking for a full-time role from May 2027</h2><p>My focus is controls, robotics and electrical engineering, and I'm just as keen on general engineering roles: industrial plants and refineries, operations, and engineering management tracks. Anywhere in North America. A full résumé and references are available on request.</p></div>
+  <a class="mail" href="mailto:MorganCole138@gmail.com">MorganCole138@gmail.com</a>
+</div></section>
+<footer>Morgan Cole · Electrical Engineering, University of New Brunswick · Last updated December 2026</footer>
+
+<script>
+{
+const steps=[
+ ["Nov 4, 2026","Function structure","Black-box model and two function structures for the charging station and phone app: mowing with live monitoring, and return, docking and charging with data sync. 17 station functions mapped."],
+ ["Nov 12","Printable frame","Split a 3-piece frame that could not fit the resin printer into 6 ramps and a top plate, cutting printed volume by 55% while keeping the floor interlock unchanged."],
+ ["Nov 13","Power and charging circuit","Designed a back-to-back P-FET charge path with reverse-battery protection. SPICE simulation showed the old single-FET design could never block charging, so it was replaced."],
+ ["Nov 14","Spinning LiDAR cartridge","Two-line rotating LiDAR: a flat distance ring for mapping and a ring aimed at the grass 0.8 m out for edges. 0 of 72 rays blocked by the frame."],
+ ["Dec 1–2","One-board schematic, v4 to v9","Merged four subsystems onto one board: ROCK 5C, two ESP32 controllers on CAN, motor and actuator drivers and battery current sensing. 109 parts, checked by script for unconnected nets."],
+ ["Dec 3","Charging-state simulation","Simulated 8 operating states in ngspice, from charging to a 35 A stall surge. Found a marginal 2.3 V sense signal and changed a resistor to fix it."],
+ ["Dec 15","Stage 1 FEA and print release","Arm, roller and floor analysed in CalculiX, a 3 mm casing trim to fit the printer, and 68 parts released as print-ready files."],
+ ["Dec 15","Slide-in electronics bays","Battery and PCB bays that slide in on the existing rails, with stops before the cutter and lids that hold the battery."],
+ ["April 2027","Build and test","Printing, assembly and field testing of the prototype.",1]
+];
+document.getElementById("tl").innerHTML=steps.map(s=>`<li class="${s[3]?"next":""}"><time>${s[0]}</time><h3>${s[1]}</h3><p>${s[2]}</p></li>`).join("");
+const sk=[["Hardware and electronics",["Circuit and PCB design (EasyEDA)","SPICE simulation (ngspice, LTspice)","Power electronics","ESP32, ROCK 5C, CAN bus"]],["Mechanical and analysis",["CAD (FreeCAD, Onshape)","FEA (CalculiX)","Resin and FDM 3D printing","Engineering drawings"]],["Software",["Python, C","Excel VBA","Workflow automation","UI design"]],["GIS and field",["ArcGIS Pro, Survey123","ArcGIS Notebooks","Asset inspection","Municipal workflows"]]];
+document.getElementById("skills-grid").innerHTML=sk.map(g=>`<div><h3>${g[0]}</h3><ul>${g[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+const tabs=[...document.querySelectorAll('#tabs [role=tab]')];
+const names=tabs.map(t=>t.id.slice(2));
+let modelLoaded=false;
+function show(n,focus){
+  if(!names.includes(n))n="overview";
+  tabs.forEach(t=>{const on=t.id==="t-"+n;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;if(on&&focus)t.focus()});
+  if(n==="cad"&&!modelLoaded){modelLoaded=true;setModel("frame")}
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener("click",()=>{const n=t.id.slice(2);history.replaceState(null,"","#kestral-"+n);show(n)});
+  t.addEventListener("keydown",e=>{let j=i;if(e.key==="ArrowRight")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;else return;e.preventDefault();tabs[j].click();show(names[j],true)});
+});
+const fromHash=()=>{const h=location.hash.replace("#","");if(h.startsWith("kestral-")){show(h.slice(8));document.getElementById("kestral").scrollIntoView()}};
+addEventListener("hashchange",fromHash);fromHash();
+
+const states=[["Mowing",-7.62],["Charging, asleep",4.63],["Charging, awake",4.02],["Topping off",1.21],["Full, resting",-0.34],["Battery reversed",0],["Dock off, switch on",-1.65],["Motor stall surge",-35.4]];
+const mx=36;
+document.getElementById("states").innerHTML=states.map(([n,v],i)=>`<figure class="fig"><a href="img/ps_state${i+1}.png" target="_blank"><img src="img/ps_state${i+1}.png" loading="lazy" alt="Simulated schematic for state ${i+1}, ${n}, with node voltages and branch currents marked"></a><figcaption><b>State ${i+1}: ${n}.</b> Battery current ${v>0?"+":""}${v.toFixed(2)} A.</figcaption></figure>`).join("");
+document.getElementById("bars").innerHTML=states.map(([n,v])=>{const w=Math.abs(v)/mx*50,l=v<0?50-w:50;const c=v<0?(v<-20?"#c8371e":"var(--orange)"):"var(--green)";return `<div class="bar"><span>${n}</span><div class="track"><i></i><s style="left:${l}%;width:${Math.max(w,0.6)}%;background:${c}"></s></div><em>${v>0?"+":""}${v.toFixed(2)} A</em></div>`}).join("");
+
+const svg=document.getElementById("step");
+{const W=900,H=240,L=60,R=20,T=20,B=40,tmax=0.25,wc=30,pts=[];
+for(let k=0;k<=100;k++){const t=k/100*tmax;pts.push([L+(W-L-R)*t/tmax,T+(H-T-B)*(1-(1-Math.exp(-wc*t))/1.1)])}
+const y1=T+(H-T-B)*(1-1/1.1),x95=L+(W-L-R)*0.1/tmax;
+let g=`<g font-family="Inter,sans-serif" font-size="13" fill="#506058"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#9fb0a6"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#9fb0a6"/>`;
+[0,0.05,0.1,0.15,0.2,0.25].forEach(t=>{const x=L+(W-L-R)*t/tmax;g+=`<text x="${x}" y="${H-B+20}" text-anchor="middle">${t.toFixed(2)} s</text>`});
+g+=`<line x1="${L}" y1="${y1}" x2="${W-R}" y2="${y1}" stroke="#ff6a13" stroke-dasharray="6 5"/><text x="${W-R}" y="${y1-8}" text-anchor="end" fill="#c24d0a">commanded speed</text>`;
+g+=`<line x1="${x95}" y1="${T}" x2="${x95}" y2="${H-B}" stroke="#9fb0a6" stroke-dasharray="3 4"/><text x="${x95+8}" y="${H-B-12}">95% at 0.1 s</text>`;
+g+=`<text x="${L-10}" y="${y1+4}" text-anchor="end">100%</text><text x="${L-10}" y="${H-B}" text-anchor="end">0</text>`;
+g+=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#1f6b3a" stroke-width="3"/></g>`;
+svg.innerHTML=g;}
+
+const mv=document.getElementById("mv"),hint=document.getElementById("mvhint");
+const caps={frame:"Full assembly from the v4.1 master: enclosure, frame, arms, mecanum wheels and cutter.",printed:"Printed chassis (v4.1a): six floor sectors, arms and casings, electronics bays with lids, wheel hubs and TPU rollers."};
+const models={printed:"models/kestral_printed.glb",frame:"models/kestral_frame.glb"};
+function setModel(k){mv.src=models[k];hint.textContent="Loading model ("+(k==="frame"?"about 10 MB":"about 15 MB")+")…";document.getElementById("mvcap").textContent=caps[k];hint.hidden=false;document.getElementById("m-printed").setAttribute("aria-pressed",k==="printed");document.getElementById("m-frame").setAttribute("aria-pressed",k==="frame")}
+mv.addEventListener("progress",e=>{const p=Math.round((e.detail.totalProgress||0)*100);hint.textContent=p<100?`Loading model… ${p}%`:"Drag to orbit · scroll to zoom"});
+mv.addEventListener("error",()=>{hint.textContent="The 3D model could not load in this browser."});
+document.getElementById("m-printed").addEventListener("click",()=>setModel("printed"));
+document.getElementById("m-frame").addEventListener("click",()=>setModel("frame"));
+
+const xtabs=[...document.querySelectorAll('#xtabs [role=tab]')];
+const ran={};
+function xshow(n,focus){xtabs.forEach(t=>{const on=t.id==="x-"+n;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!on;if(on&&focus)t.focus()});
+  if(!ran[n]){ran[n]=1;if(n==="gis")runNB();if(n==="lidar")runLidar();if(n==="plow")runPlow()}}
+xtabs.forEach((t,i)=>{t.addEventListener("click",()=>xshow(t.id.slice(2)));
+  t.addEventListener("keydown",e=>{let j=i;if(e.key==="ArrowRight")j=(i+1)%xtabs.length;else if(e.key==="ArrowLeft")j=(i-1+xtabs.length)%xtabs.length;else return;e.preventDefault();xshow(xtabs[j].id.slice(2),true)})});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener("click",()=>xshow(b.dataset.go,true)));
+const sleep=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let nbBusy=false;
+async function runNB(){if(nbBusy)return;nbBusy=true;
+  const o1=document.getElementById("o1"),o2b=document.getElementById("o2b"),o3=document.getElementById("o3");
+  ["st1","st2","st3"].forEach(i=>document.getElementById(i).textContent="waiting");o1.innerHTML="";o2b.innerHTML="";o3.innerHTML="";
+  document.querySelectorAll('#o2 s[data-k]').forEach(s=>{s.className="";s.textContent=s.textContent==="✓"?"check":s.textContent});
+  const line=async(el,h,ms=450)=>{await sleep(ms);el.insertAdjacentHTML("beforeend","<div>"+h+"</div>")};
+  const st=(i,t)=>document.getElementById(i).textContent=t;
+  st("st1","running…");
+  await line(o1,'<span class="dim">asset_name =</span> <span class="hl">"Culverts"</span>',200);
+  await line(o1,'Creating hosted feature layer <b>Culverts</b> …');
+  await line(o1,'<span class="ok">✓</span> Parent layer  Culverts (points)');
+  await line(o1,'<span class="ok">✓</span> Child table   Culverts_Operations');
+  await line(o1,'<span class="ok">✓</span> Child table   Culverts_Report');
+  await line(o1,'<span class="dim">Relationship classes: build in ArcGIS Pro, then continue.</span>');
+  st("st1","done ✓");st("st2","running…");
+  for(const s of document.querySelectorAll('#o2 s[data-k]')){await sleep(380);s.className="g";s.textContent="✓"}
+  await line(o2b,'<span class="ok">✓</span> GUID/GlobalID checks passed · existing fields skipped',300);
+  await line(o2b,'<span class="hl">Generate script</span> → settings copied for cell 3',300);
+  st("st2","done ✓");st("st3","running…");
+  await line(o3,'Schedule: every hour, 08:00–17:00, Mon–Fri, May 1 – Sep 1');
+  await line(o3,'Reading newest inspection per asset from Culverts_Report …');
+  await line(o3,'<span class="ok">✓</span> Parent fields updated → map symbology refreshed');
+  await line(o3,'<span class="dim">Next run in 60 min</span>');
+  st("st3","scheduled ✓");nbBusy=false}
+document.getElementById("nb-run").addEventListener("click",runNB);
+
+// LiDAR profile (sample data)
+const lcv=document.getElementById("lcv"),lx=lcv.getContext("2d");
+const LW=900,LH=420,PL=60,PR=20,PT=24,PB=46,DIST=240;
+function ground(d){return 31.5+1.8*Math.sin(d/38)+0.9*Math.sin(d/13+1.2)+0.35*Math.sin(d/4.3)-d*0.012}
+const MH=[{id:"MH-1",d:12,dep:2.10},{id:"MH-2",d:78,dep:2.65},{id:"MH-3",d:150,dep:2.30},{id:"MH-4",d:226,dep:2.85}];
+const ymin=25.5,ymax=35;const X=d=>PL+(LW-PL-PR)*d/DIST,Y=z=>PT+(LH-PT-PB)*(ymax-z)/(ymax-ymin);
+function axes(){lx.clearRect(0,0,LW,LH);lx.font="13px Inter,sans-serif";lx.fillStyle="#7f9a88";lx.strokeStyle="#1d3627";lx.lineWidth=1;
+  for(let z=26;z<=35;z+=1){lx.beginPath();lx.moveTo(PL,Y(z));lx.lineTo(LW-PR,Y(z));lx.stroke();if(z%2==0)lx.fillText(z+" m",8,Y(z)+4)}
+  for(let d=0;d<=DIST;d+=40){lx.fillText(d+" m",X(d)-12,LH-18)}lx.fillText("chainage along the pipe run",LW/2-80,LH-2)}
+let liBusy=false;
+async function runLidar(){if(liBusy)return;liBusy=true;const tb=document.getElementById("ltb");tb.innerHTML="";
+  axes();
+  // LiDAR sampling sweep
+  lx.fillStyle="#3fae6a";
+  for(let d=0;d<=DIST;d+=2){lx.beginPath();lx.arc(X(d),Y(ground(d)),2,0,7);lx.fill();if(d%8==0)await sleep(14)}
+  lx.strokeStyle="#7fe0a0";lx.lineWidth=2;lx.beginPath();for(let d=0;d<=DIST;d+=1){const p=[X(d),Y(ground(d))];d?lx.lineTo(...p):lx.moveTo(...p)}lx.stroke();
+  lx.fillStyle="#7fe0a0";lx.fillText("LiDAR ground surface",X(4),Y(ground(4))-12);
+  const pipes=[];
+  for(const m of MH){await sleep(420);const g=ground(m.d),p=g-m.dep;pipes.push([m.d,p]);
+    lx.strokeStyle="#cfe";lx.lineWidth=6;lx.beginPath();lx.moveTo(X(m.d),Y(g));lx.lineTo(X(m.d),Y(p));lx.stroke();
+    lx.fillStyle="#e8f1ea";lx.fillText(m.id,X(m.d)-18,Y(g)-28);lx.fillStyle="#ffd28a";lx.fillText(m.dep.toFixed(2)+" m",X(m.d)+8,Y((g+p)/2));
+    tb.insertAdjacentHTML("beforeend",`<tr><td>${m.id}</td><td>${g.toFixed(2)}</td><td>${m.dep.toFixed(2)}</td><td>${p.toFixed(2)}</td></tr>`)}
+  await sleep(300);lx.strokeStyle="#ff6a13";lx.lineWidth=3;
+  for(let i=0;i<pipes.length-1;i++){const [d0,z0]=pipes[i],[d1,z1]=pipes[i+1];
+    for(let k=1;k<=20;k++){const t=k/20;lx.beginPath();lx.moveTo(X(d0+(d1-d0)*(k-1)/20),Y(z0+(z1-z0)*(k-1)/20));lx.lineTo(X(d0+(d1-d0)*t),Y(z0+(z1-z0)*t));lx.stroke();await sleep(18)}}
+  lx.fillStyle="#ff9a6a";lx.fillText("projected pipe",X(pipes[1][0])+10,Y(pipes[1][1])+22);
+  // min cover
+  let mc=1e9,md=0;for(let i=0;i<pipes.length-1;i++){const [d0,z0]=pipes[i],[d1,z1]=pipes[i+1];for(let d=d0;d<=d1;d+=0.5){const z=z0+(z1-z0)*(d-d0)/(d1-d0),c=ground(d)-z;if(c<mc){mc=c;md=d}}}
+  const zp=(()=>{for(let i=0;i<pipes.length-1;i++){const [d0,z0]=pipes[i],[d1,z1]=pipes[i+1];if(md>=d0&&md<=d1)return z0+(z1-z0)*(md-d0)/(d1-d0)}})();
+  lx.setLineDash([4,4]);lx.strokeStyle="#ffd28a";lx.lineWidth=1.5;lx.beginPath();lx.moveTo(X(md),Y(ground(md)));lx.lineTo(X(md),Y(zp));lx.stroke();lx.setLineDash([]);
+  lx.fillStyle="#ffd28a";lx.fillText("least cover "+mc.toFixed(2)+" m",X(md)+8,Y(zp)+18);
+  liBusy=false}
+document.getElementById("li-run").addEventListener("click",runLidar);
+axes();
+
+// Plow terminal (real geocheck output on the export)
+const PLOW=[["$ python geocheck.py SNOW_PLOW_ROUTES.dbf","hl"],["🔍 Reading DBF file...",""],["",""],["✅ DBF Loaded Successfully.","ok"],["Records: 314",""],["Fields: ['GROUP', 'ROUTE', 'SEGMENT']",""],["",""],["🔎 Checking for missing (blank) values:",""],["GROUP      0\nROUTE      0\nSEGMENT    0","dim"],["",""],["🧠 Sample data:",""],["        GROUP             ROUTE                     SEGMENT\n0  Priority 1               NAN  RIVER VALLEY DRIVE SPR 154\n1  Priority 2  Pamdenec (16-03)            ALDER ROAD SPR 1\n2  Priority 4  Pamdenec (16-03)         PINE AVENUE SPR 143","dim"],["",""],["🔍 Checking DBF file format version...",""],["❓ Unknown version (0x43) — Investigate further","bad"],["",""],["$ python converttoIV.py","hl"],["✅ Done: dBASE IV file saved to Snow_Export1.dbf","ok"]];
+let plBusy=false;
+async function runPlow(){if(plBusy)return;plBusy=true;const p=document.getElementById("plterm");p.innerHTML="";
+  for(const [t,c] of PLOW){await sleep(t.startsWith("$")?700:160);p.insertAdjacentHTML("beforeend",(c?`<span class="${c}">${esc(t)}</span>`:esc(t))+"\n");p.scrollTop=p.scrollHeight}plBusy=false}
+document.getElementById("pl-run").addEventListener("click",runPlow);
+
+}
+</script>
+</body>
+</html>
