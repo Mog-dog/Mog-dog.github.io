@@ -269,7 +269,7 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent}
       <button type="button" id="m-printed" aria-pressed="false">Printed chassis</button>
     </div>
     <div class="viewer">
-      <model-viewer id="mv" alt="Interactive 3D model of the KESTRAL mower with four mecanum wheels" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 62deg 1.6m" loading="lazy" interaction-prompt="none"></model-viewer>
+      <model-viewer id="mv" src="models/kestral_frame.glb" poster="img/render_v41.jpg" alt="Interactive 3D model of the KESTRAL mower with four mecanum wheels" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 62deg 1.6m" loading="lazy" interaction-prompt="none"></model-viewer>
       <span class="hint" id="mvhint">Loading model (10–15 MB)…</span>
     </div>
     <p class="cap" id="mvcap">Full assembly from the v4.1 master: enclosure, frame, arms, mecanum wheels and cutter.</p>
@@ -528,6 +528,7 @@ mv.addEventListener("progress",e=>{const p=Math.round((e.detail.totalProgress||0
 mv.addEventListener("error",()=>{hint.textContent="The 3D model could not load in this browser."});
 document.getElementById("m-printed").addEventListener("click",()=>setModel("printed"));
 document.getElementById("m-frame").addEventListener("click",()=>setModel("frame"));
+mv.addEventListener("load",()=>{hint.textContent="Drag to orbit · scroll to zoom"});
 
 const xtabs=[...document.querySelectorAll('#xtabs [role=tab]')];
 const ran={};
